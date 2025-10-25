@@ -1,0 +1,3443 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursing Ethics & Informed Consent - أخلاقيات التمريض والموافقة المستنيرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Roboto', sans-serif;
+            
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --primary-light: #818CF8;
+            
+            --secondary: #10B981;
+            --secondary-dark: #059669;
+            --secondary-light: #34D399;
+            
+            --accent: #F59E0B;
+            --accent-dark: #D97706;
+            
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            
+            --bg: #FFFFFF;
+            --bg-secondary: #F9FAFB;
+            --bg-card: #FFFFFF;
+            
+            --text: #111827;
+            --text-light: #6B7280;
+            
+            --border: #E5E7EB;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        body.dark-mode {
+            --bg: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-card: #1E293B;
+            --text: #F1F5F9;
+            --text-light: #CBD5E1;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-en);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .arabic-text {
+            font-family: var(--font-ar);
+            direction: rtl;
+        }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            animation: welcomeSlideUp 0.8s ease-out;
+        }
+
+        @keyframes welcomeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .lecture-en-big {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: var(--font-en);
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .lecture-ar-big {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: var(--font-ar);
+            color: #FFD700;
+            text-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .developer-credit {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: var(--font-en);
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 2rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.9)); }
+        }
+
+        .loading-bar {
+            width: 400px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem auto 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FF6B6B, #FFD700);
+            background-size: 200% 100%;
+            animation: loadProgress 4s ease-in-out forwards, shimmer 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.dark-mode header {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        header.hidden { 
+            transform: translateY(-100%); 
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .developer-name {
+            font-family: var(--font-en);
+            font-size: 1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 25%, #45B7D1 50%, #F7DC6F 75%, #BB8FCE 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .main-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.2);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding: 120px 1rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .page.active-page {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .page h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        /* Content Components */
+        .concept-slide, .flashcard-section, .question-card, .trick-card, .comparison-container, .numbered-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        body.dark-mode .concept-slide,
+        body.dark-mode .flashcard-section,
+        body.dark-mode .question-card,
+        body.dark-mode .trick-card,
+        body.dark-mode .comparison-container,
+        body.dark-mode .numbered-section {
+            background: var(--bg-secondary);
+        }
+
+        .numbered-section {
+            counter-reset: section;
+        }
+
+        .numbered-item {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .numbered-item::before {
+            counter-increment: section;
+            content: counter(section);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .dual-text-row {
+            display: flex;
+            margin: 1rem 0;
+            gap: 1rem;
+        }
+
+        .english-side, .arabic-side {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .english-side {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .arabic-side {
+            background: rgba(16, 185, 129, 0.1);
+            border-right: 4px solid var(--secondary);
+        }
+
+        body.dark-mode .english-side {
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        body.dark-mode .arabic-side {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        h2, h3, h4 {
+            margin: 1.5rem 0 1rem;
+            color: var(--text);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* Flashcards */
+        .flashcard {
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            margin: 0 auto 2rem;
+            perspective: 1000px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .flashcard-front {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .flashcard-back {
+            background: var(--gradient-secondary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard h2 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .flashcard-controls button {
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flashcard-controls button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .flashcard-counter {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Question Bank */
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .option {
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .option.correct {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary-dark);
+        }
+
+        .option.wrong {
+            background: #EF4444;
+            color: white;
+            border-color: #DC2626;
+        }
+
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        body.dark-mode .explanation {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Exam Tricks */
+        .trick-explanation {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        body.dark-mode .trick-explanation {
+            background: rgba(245, 158, 11, 0.2);
+        }
+
+        .keywords-master-box {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            color: white;
+        }
+
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .keyword-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .keyword-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .keyword-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Comparisons */
+        .comparison-table {
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .comparison-header {
+            display: flex;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem;
+        }
+
+        .comparison-title-en, .comparison-title-ar {
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .comparison-vs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 0 1rem;
+        }
+
+        .comparison-row, .comparison-row-ar {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-cell-left, .comparison-cell-right, .comparison-cell-left-ar, .comparison-cell-right-ar {
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .comparison-cell-left, .comparison-cell-left-ar {
+            border-right: 1px solid var(--border);
+        }
+
+        .comparison-row-ar {
+            background: var(--bg-secondary);
+        }
+
+        /* Audio Dictionary */
+        .glossary-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .speak-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .speak-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Important Numbers */
+        .number-card {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .number-highlight {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 1rem 0;
+            text-shadow: 0 4px 8px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1E40AF, #2563EB, #10B981);
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+            border-top: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .contact-number {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #FFD700;
+        }
+
+        .footer-dedication {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dedication-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .footer-dedication h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+        }
+
+        .footer-dedication p {
+            font-size: 1.2rem;
+            line-height: 2;
+            font-weight: 600;
+        }
+
+        .footer-dedication strong {
+            color: #FFD700;
+            font-size: 1.1rem;
+        }
+
+        .footer-developer {
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .main-nav {
+                justify-content: center;
+            }
+            
+            .main-nav a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .lecture-en-big {
+                font-size: 2.5rem;
+            }
+            
+            .lecture-ar-big {
+                font-size: 2rem;
+            }
+            
+            .loading-bar {
+                width: 300px;
+            }
+            
+            .dual-text-row {
+                flex-direction: column;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .contact-item {
+                width: 100%;
+            }
+            
+            .footer-dedication {
+                padding: 2rem 1rem;
+            }
+            
+            .footer-dedication p {
+                font-size: 1rem;
+            }
+            
+            .flashcard {
+                height: 300px;
+            }
+            
+            .flashcard h2 {
+                font-size: 2rem;
+            }
+            
+            .number-highlight {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-icon">🩺</div>
+            <div class="lecture-title-main">
+                <p class="lecture-en-big">Ethics and Informed Consent</p>
+                <p class="lecture-ar-big">الأخلاق والموافقة المستنيرة</p>
+            </div>
+            <p class="developer-credit">by Mohamed Salah</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="site-title">📚 منصة التمريض الذكية</div>
+                <div class="developer-name">by Mohamed Salah</div>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" onclick="navigateToPage('page1', this)" class="active">📖 الشرح</a>
+                <a href="#" onclick="navigateToPage('page2', this)">🎴 فلاش كاردز</a>
+                <a href="#" onclick="navigateToPage('page3', this)">❓ بنك الأسئلة</a>
+                <a href="#" onclick="navigateToPage('page4', this)">💡 التريكات</a>
+                <a href="#" onclick="navigateToPage('page5', this)">📝 المراجعة</a>
+                <a href="#" onclick="navigateToPage('page6', this)">🔄 المقارنات</a>
+                <a href="#" onclick="navigateToPage('page7', this)">🔊 القاموس</a>
+                <a href="#" onclick="navigateToPage('page8', this)">🔢 الأرقام</a>
+            </nav>
+            
+            <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+        </div>
+    </header>
+
+    <!-- Page 1: Detailed Explanation -->
+    <div id="page1" class="page active-page">
+        <h1>📖 Detailed Explanation - الشرح المفصل</h1>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Introduction (مقدمة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Ethical Considerations in Research (الاعتبارات الأخلاقية في البحث)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - In any research with human beings or animals, researchers must address ethical issues.<br>
+                        - Ethical concerns are especially prominent in nursing research because the line between what constitutes the expected practice of nursing and the collection of research data sometimes gets blurred.
+                    </div>
+                    <div class="arabic-side">
+                        - في أي بحث ي involve البشر أو الحيوانات، يجب على الباحثين معالجة القضايا الأخلاقية.<br>
+                        - المخاوف الأخلاقية بارزة بشكل خاص في أبحاث التمريض لأن الخط الفاصل بين ما يشكل الممارسة المتوقعة للتمريض وجمع بيانات البحث أحيانًا يصبح غير واضح.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Ethical Dilemmas in Conducting Research (المعضلات الأخلاقية في إجراء البحوث)</h2>
+            
+            <div class="numbered-item">
+                <h3>Definition (التعريف)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Ethical dilemma in research: a situation in which the rights of study participants are in direct conflict with requirements of a study
+                    </div>
+                    <div class="arabic-side">
+                        - المعضلة الأخلاقية في البحث: موقف تكون فيه حقوق المشاركين في الدراسة في تعارض مباشر مع متطلبات الدراسة
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Examples of Dilemmas (أمثلة على المعضلات)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Does a new medication prolong life in patients with AIDS?<br>
+                        - Are nurses equally empathic in their treatment of male and female patients in the ICU?
+                    </div>
+                    <div class="arabic-side">
+                        - هل يطيل دواء جديد حياة مرضى الإيدز؟<br>
+                        - هل الممرضات متعاطفات بالتساوي في علاجهن للمرضى الذكور والإناث في العناية المركزة؟
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Codes of Ethics (مدونات الأخلاق)</h2>
+            
+            <div class="numbered-item">
+                <h3>Purpose (الغرض)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - In order to maintain acceptable standards of ethical practice, all professional disciplines have developed and published guidelines or codes for their practitioners.<br>
+                        - Ethical dilemmas that researchers face in designing studies that are both ethical and rigorous, codes of ethics have been developed to guide researchers.
+                    </div>
+                    <div class="arabic-side">
+                        - من أجل الحفاظ على معايير مقبولة للممارسة الأخلاقية، طورت جميع التخصصات المهنية ونشرت إرشادات أو مدونات لممارسيها.<br>
+                        - للمعضلات الأخلاقية التي يواجهها الباحثون في تصميم دراسات تكون أخلاقية ورصينة، تم تطوير مدونات الأخلاق لإرشاد الباحثين.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Historical Development (التطور التاريخي)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - 1978: Belmont Report
+                    </div>
+                    <div class="arabic-side">
+                        - 1978: تقرير بلمونت
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Ethical Principles: The Belmont Report (المبادئ الأخلاقية: تقرير بلمونت)</h2>
+            
+            <div class="numbered-item">
+                <h3>Beneficence (الإحسان)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Imposes a duty on researchers to minimize harm and maximize benefits
+                    </div>
+                    <div class="arabic-side">
+                        - يفرض واجبًا على الباحثين لتقليل الضرر وتعظيم الفوائد
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Respect for Human Dignity (احترام كرامة الإنسان)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Includes the right to self-determination and the right to full disclosure /revealing
+                    </div>
+                    <div class="arabic-side">
+                        - يشمل الحق في تقرير المصير والحق في الإفصاح الكامل / الكشف
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Justice (العدالة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Includes participants' right to fair treatment and their right to privacy
+                    </div>
+                    <div class="arabic-side">
+                        - يشمل حق المشاركين في المعاملة العادلة وحقهم في الخصوصية
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Beneficence (الإحسان)</h2>
+            
+            <div class="numbered-item">
+                <h3>Principle of Beneficence (مبدأ الإحسان)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Above all, do no harm.<br>
+                        - Right to freedom from harm and discomfort<br>
+                        - Beneficence—minimize harm; maximize benefits<br>
+                        - Right to protection from exploitation/abuse<br>
+                        - Participants should not be placed at a disadvantage.
+                    </div>
+                    <div class="arabic-side">
+                        - فوق كل شيء، لا تسبب ضررًا.<br>
+                        - الحق في الحرية من الأذى وعدم الراحة<br>
+                        - الإحسان - تقليل الضرر؛ تعظيم الفوائد<br>
+                        - الحق في الحماية من الاستغلال / الإساءة<br>
+                        - لا يجب وضع المشاركين في موقف غير مواتٍ.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Principle of Respect for Human Dignity (مبدأ احترام كرامة الإنسان)</h2>
+            
+            <div class="numbered-item">
+                <h3>Key Rights (الحقوق الرئيسية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Right to self-determination (absence of coercion/enforced)<br>
+                        - Right to full disclosure (absence of deception/trickery or concealment/masking)
+                    </div>
+                    <div class="arabic-side">
+                        - الحق في تقرير المصير (غياب الإكراه / الإجبار)<br>
+                        - الحق في الإفصاح الكامل (غياب الخداع / الحيل أو الإخفاء / الت掩盖)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Principle of Justice (مبدأ العدالة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Key Rights (الحقوق الرئيسية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Right to fair treatment<br>
+                        - Concerns the equitable distribution of benefits and burdens of research<br>
+                        - Right to privacy (confidentiality, anonymity)<br>
+                        - Ensures that the research is not more intrusive than it needs to be and that privacy is maintained
+                    </div>
+                    <div class="arabic-side">
+                        - الحق في المعاملة العادلة<br>
+                        - يتعلق بالتوزيع العادل لفوائد وأعباء البحث<br>
+                        - الحق في الخصوصية (السرية، المجهولية)<br>
+                        - يضمن أن البحث ليس أكثر تدخلاً مما يجب وأن الخصوصية محفوظة
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Procedures for Protecting Study Participants (إجراءات حماية المشاركين في الدراسة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Protection Procedures (إجراءات الحماية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        1. Risk–benefit assessments<br>
+                        2. Informed consent<br>
+                        3. Confidentiality procedures<br>
+                        4. Debriefings and referrals<br>
+                        5. Treatment of vulnerable groups<br>
+                        6. External reviews and the protection of human rights<br>
+                        7. Ethical issues in using animals in research
+                    </div>
+                    <div class="arabic-side">
+                        1. تقييمات المخاطر والفوائد<br>
+                        2. الموافقة المستنيرة<br>
+                        3. إجراءات السرية<br>
+                        4. جلسات التفريغ والإحالات<br>
+                        5. معاملة المجموعات الضعيفة<br>
+                        6. المراجعات الخارجية وحماية حقوق الإنسان<br>
+                        7. القضايا الأخلاقية في استخدام الحيوانات في البحث
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Confidentiality Procedures (إجراءات السرية)</h2>
+            
+            <div class="numbered-item">
+                <h3>Anonymity (المجهولية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Researchers cannot link participants to their data.<br>
+                        - Researcher or reader is not even aware of the identity of the respondents or participants.
+                    </div>
+                    <div class="arabic-side">
+                        - لا يمكن للباحثين ربط المشاركين ببياناتهم.<br>
+                        - الباحث أو القارئ ليس على علم حتى بهوية المستجيبين أو المشاركين.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Confidentiality (السرية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Confidentiality in the absence of anonymity—other confidentiality procedures need to be implemented.<br>
+                        - Taking steps to ensure breach/breaking of confidentiality does not occur<br>
+                        - Researcher agrees not to reveal the identity of the participants to anyone else.
+                    </div>
+                    <div class="arabic-side">
+                        - السرية في غياب المجهولية - يجب تطبيق إجراءات سرية أخرى.<br>
+                        - اتخاذ خطوات لضمان عدم حدوث خرق / كسر للسرية<br>
+                        - يوافق الباحث على عدم الكشف عن هوية المشاركين لأي شخص آخر.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Debriefings and Referrals (جلسات التفريغ والإحالات)</h2>
+            
+            <div class="numbered-item">
+                <h3>Process (العملية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - It is sometimes advisable to offer debriefing/questioning sessions following data collection so that participants can ask questions or share concerns.<br>
+                        - Finally, researchers may need to assist participants by making referrals to appropriate health, social, or psychological services.
+                    </div>
+                    <div class="arabic-side">
+                        - من المستحسن أحيانًا تقديم جلسات تفريغ / استجواب بعد جمع البيانات حتى يتمكن المشاركون من طرح الأسئلة أو مشاركة المخاوف.<br>
+                        - أخيرًا، قد يحتاج الباحثون إلى مساعدة المشاركين من خلال إحالتهم إلى خدمات صحية أو اجتماعية أو نفسية مناسبة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Treatment of Vulnerable Groups (معاملة المجموعات الضعيفة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Definition (التعريف)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Vulnerable subjects are study participants who require special protections.<br>
+                        - May be incapable of giving fully informed consent (e.g., cognitively impaired people) or may be at high risk for unintended side effects (e.g., pregnant women)
+                    </div>
+                    <div class="arabic-side">
+                        - المشاركون الضعفاء هم مشاركون في الدراسة يحتاجون إلى حماية خاصة.<br>
+                        - قد يكونون غير قادرين على إعطاء موافقة مستنيرة بالكامل (مثل الأشخاص الذين يعانون من إعاقات معرفية) أو قد يكونون معرضين لخطر كبير للآثار الجانبية غير المقصودة (مثل النساء الحوامل)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Groups Considered Vulnerable (المجموعات التي تعتبر ضعيفة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Children<br>
+                        - Mentally or emotionally disabled people<br>
+                        - Severely ill or physically disabled people<br>
+                        - Terminally ill people<br>
+                        - Institutionalized people<br>
+                        - Pregnant women
+                    </div>
+                    <div class="arabic-side">
+                        - الأطفال<br>
+                        - الأشخاص المعاقون عقليًا أو عاطفيًا<br>
+                        - الأشخاص المرضى بشدة أو المعاقون جسديًا<br>
+                        - الأشخاص في المرحلة النهائية من المرض<br>
+                        - الأشخاص المؤسسون<br>
+                        - النساء الحوامل
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Research Integrity (نزاهة البحث)</h2>
+            
+            <div class="numbered-item">
+                <h3>Definition (التعريف)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Adherence to moral code or ethical principles, academic standards and honesty.
+                    </div>
+                    <div class="arabic-side">
+                        - الالتزام بالمدونة الأخلاقية أو المبادئ الأخلاقية والمعايير الأكاديمية والأمانة.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Requirements (المتطلبات)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Strictly no falsification of data or results, plagiarism, and bias results.
+                    </div>
+                    <div class="arabic-side">
+                        - بشكل صارم لا تزوير للبيانات أو النتائج، أو الانتحال، أو النتائج المتحيزة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Informed Consent (الموافقة المستنيرة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Key Elements (العناصر الرئيسية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Participants have adequate information about the research.<br>
+                        - Participants can comprehend that information.<br>
+                        - Participants have free choice in deciding whether to participate in or withdraw from the study.<br>
+                        - Researchers usually document informed consent by having participants sign a consent form.
+                    </div>
+                    <div class="arabic-side">
+                        - المشاركون لديهم معلومات كافية عن البحث.<br>
+                        - يمكن للمشاركين فهم تلك المعلومات.<br>
+                        - المشاركون لديهم خيار حر في تحديد المشاركة أو الانسحاب من الدراسة.<br>
+                        - عادة ما يوثق الباحثون الموافقة المستنيرة من خلال توقيع المشاركين على نموذج موافقة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Consent Forms (نماذج الموافقة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Types of Consent (أنواع الموافقة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Legal document for adults, allowing oneself to participate in a research.<br>
+                        - Informed consent means that participants have adequate information about the study, comprehend the information, and have the power of free choice, enabling them to consent to or decline participation voluntarily.<br>
+                        - Implied consent (e.g., for self-administered questionnaires)<br>
+                        - Process consent (renegotiated over time, qualitative studies)
+                    </div>
+                    <div class="arabic-side">
+                        - وثيقة قانونية للبالغين، تسمح للمشاركة في بحث.<br>
+                        - الموافقة المستنيرة تعني أن المشاركين لديهم معلومات كافية عن الدراسة، ويفهمون المعلومات، ولديهم قوة الاختيار الحر، مما يمكنهم من الموافقة أو رفض المشاركة طواعية.<br>
+                        - الموافقة الضمنية (مثل الاستبيانات التي يديرها المشارك بنفسه)<br>
+                        - الموافقة العملية (إعادة التفاوض بمرور الوقت، الدراسات النوعية)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Special Consent for Minors (موافقة خاصة للقصر)</h2>
+            
+            <div class="numbered-item">
+                <h3>Oral Assent (الموافقة الشفهية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Appropriate for children ages 7-11 years old<br>
+                        - Parental Permission is still required similar to consent forms.
+                    </div>
+                    <div class="arabic-side">
+                        - مناسبة للأطفال الذين تتراوح أعمارهم بين 7-11 عامًا<br>
+                        - لا يزال يتطلب إذنًا من الوالدين مشابهًا لنماذج الموافقة.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Written Assent (الموافقة الكتابية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Required for children ages 12-15. must be written in language – level appropriate for children.<br>
+                        - Parental Permission is still required similar to consent forms.
+                    </div>
+                    <div class="arabic-side">
+                        - مطلوبة للأطفال الذين تتراوح أعمارهم بين 12-15 عامًا. يجب أن تكون مكتوبة بلغة مناسبة لمستوى الأطفال.<br>
+                        - لا يزال يتطلب إذنًا من الوالدين مشابهًا لنماذج الموافقة.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Special Consent (موافقة خاصة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Form designed for children ages 16 and 17 designed for both the child and parent.
+                    </div>
+                    <div class="arabic-side">
+                        - نموذج مصمم للأطفال الذين تتراوح أعمارهم بين 16 و 17 عامًا مصمم لكل من الطفل والوالد.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Important Contents of an Informed Consent (محتويات هامة للموافقة المستنيرة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Required Information (المعلومات المطلوبة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Researcher is identified<br>
+                        - Subject or selection process is described<br>
+                        - Purpose of study is described<br>
+                        - Study procedures are discussed<br>
+                        - Potentials risks are described<br>
+                        - Compensation, if any, discussed<br>
+                        - Alternative procedures, if any<br>
+                        - Anonymity and confidentiality is assured<br>
+                        - Right to refuse without penalty<br>
+                        - Offer to answer inquiry<br>
+                        - Means of obtaining study results is presented
+                    </div>
+                    <div class="arabic-side">
+                        - يتم تحديد الباحث<br>
+                        - وصف الموضوع أو عملية الاختيار<br>
+                        - وصف الغرض من الدراسة<br>
+                        - مناقشة إجراءات الدراسة<br>
+                        - وصف المخاطر المحتملة<br>
+                        - مناقشة التعويض، إن وجد<br>
+                        - الإجراءات البديلة، إن وجدت<br>
+                        - ضمان المجهولية والسرية<br>
+                        - الحق في الرفض دون عقوبة<br>
+                        - عرض للإجابة على الاستفسارات<br>
+                        - تقديم وسائل الحصول على نتائج الدراسة
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Flashcards -->
+    <div id="page2" class="page">
+        <h1>🎴 Flashcards - البطاقات التعليمية</h1>
+        
+        <div class="flashcard-section">
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <h2 id="card-front-text">Ethical Dilemma</h2>
+                    </div>
+                    <div class="flashcard-back">
+                        <!-- Will be filled dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flashcard-counter">
+                <span id="current-card">1</span> / <span id="total-cards">30</span>
+            </div>
+            
+            <div class="flashcard-controls">
+                <button onclick="prevCard()">⏮️ Previous - السابق</button>
+                <button onclick="flipCard()">🔄 Flip - اقلب</button>
+                <button onclick="speakFlashcard()" class="speak-flashcard-btn">🔊 Pronounce - انطق</button>
+                <button onclick="nextCard()">Next - التالي ⏭️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Question Bank -->
+    <div id="page3" class="page">
+        <h1>❓ Question Bank - بنك الأسئلة</h1>
+        
+        <div class="question-card numbered-section">
+            <div class="numbered-item">
+                <h3>What is the first principle of ethical consideration in research?</h3>
+                <h4>ما هو المبدأ الأول للاعتبار الأخلاقي في البحث؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) Justice - العدالة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">B) Beneficence - الإحسان</div>
+                    <div class="option" onclick="checkAnswer(this, false)">C) Respect for human dignity - احترام كرامة الإنسان</div>
+                    <div class="option" onclick="checkAnswer(this, false)">D) Confidentiality - السرية</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: B) Beneficence</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Beneficence is the principle that imposes a duty on researchers to minimize harm and maximize benefits<br>
+                            - It is often summarized as "Above all, do no harm"
+                        </div>
+                        <div class="arabic-side">
+                            - الإحسان هو المبدأ الذي يفرض واجبًا على الباحثين لتقليل الضرر وتعظيم الفوائد<br>
+                            - غالبًا ما يلخص بـ "فوق كل شيء، لا تسبب ضررًا"
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Which report established the three basic ethical principles for research?</h3>
+                <h4>أي تقرير أ established المبادئ الأخلاقية الأساسية الثلاثة للبحث؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) Nuremberg Code - مدونة نورمبرغ</div>
+                    <div class="option" onclick="checkAnswer(this, true)">B) Belmont Report - تقرير بلمونت</div>
+                    <div class="option" onclick="checkAnswer(this, false)">C) Helsinki Declaration - إعلان هلسنكي</div>
+                    <div class="option" onclick="checkAnswer(this, false)">D) Geneva Convention - اتفاقية جنيف</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: B) Belmont Report</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - The Belmont Report (1978) established three basic ethical principles: Beneficence, Respect for Human Dignity, and Justice<br>
+                            - It serves as a foundational document for modern research ethics
+                        </div>
+                        <div class="arabic-side">
+                            - تقرير بلمونت (1978) أ established ثلاثة مبادئ أخلاقية أساسية: الإحسان، واحترام كرامة الإنسان، والعدالة<br>
+                            - ي serve كوثيقة تأسيسية لأخلاقيات البحث الحديثة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>What is the definition of an ethical dilemma in research?</h3>
+                <h4>ما هو تعريف المعضلة الأخلاقية في البحث؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) A situation where researchers don't know what to do - موقف لا يعرف فيه الباحثون ماذا يفعلون</div>
+                    <div class="option" onclick="checkAnswer(this, false)">B) A situation where participants refuse to continue - موقف يرفض فيه المشاركون الاستمرار</div>
+                    <div class="option" onclick="checkAnswer(this, true)">C) A situation in which the rights of study participants are in direct conflict with requirements of a study - موقف تكون فيه حقوق المشاركين في الدراسة في تعارض مباشر مع متطلبات الدراسة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">D) A situation where funding is insufficient - موقف تكون فيه التمويل غير كافٍ</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: C) A situation in which the rights of study participants are in direct conflict with requirements of a study</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - An ethical dilemma in research is specifically defined as a conflict between participants' rights and study requirements<br>
+                            - This creates a situation where researchers must balance competing ethical considerations
+                        </div>
+                        <div class="arabic-side">
+                            - المعضلة الأخلاقية في البحث محددة تحديدًا بأنها صراع بين حقوق المشاركين ومتطلبات الدراسة<br>
+                            - هذا ي create موقف يجب على الباحثين فيه الموازنة بين الاعتبارات الأخلاقية المتنافسة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Which of the following is NOT considered a vulnerable group in research?</h3>
+                <h4>أي من المجموعات التالية لا تعتبر مجموعة ضعيفة في البحث؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) Children - الأطفال</div>
+                    <div class="option" onclick="checkAnswer(this, false)">B) Pregnant women - النساء الحوامل</div>
+                    <div class="option" onclick="checkAnswer(this, false)">C) Terminally ill people - الأشخاص في المرحلة النهائية من المرض</div>
+                    <div class="option" onclick="checkAnswer(this, true)">D) Healthy adult volunteers - متطوعون بالغون أصحاء</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: D) Healthy adult volunteers</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Healthy adult volunteers are not considered a vulnerable group in research<br>
+                            - Vulnerable groups include children, mentally or emotionally disabled people, severely ill or physically disabled people, terminally ill people, institutionalized people, and pregnant women
+                        </div>
+                        <div class="arabic-side">
+                            - المتطوعون البالغون الأصحاء لا يعتبرون مجموعة ضعيفة في البحث<br>
+                            - المجموعات الضعيفة تشمل الأطفال، والأشخاص المعاقين عقليًا أو عاطفيًا، والأشخاص المرضى بشدة أو المعاقون جسديًا، والأشخاص في المرحلة النهائية من المرض، والأشخاص المؤسسون، والنساء الحوامل
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>What is the difference between anonymity and confidentiality?</h3>
+                <h4>ما هو الفرق بين المجهولية والسرية؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) They are the same thing - هما نفس الشيء</div>
+                    <div class="option" onclick="checkAnswer(this, true)">B) Anonymity means researchers cannot link participants to their data, while confidentiality means researchers agree not to reveal participants' identities - المجهولية تعني أن الباحثين لا يمكنهم ربط المشاركين ببياناتهم، بينما السرية تعني أن الباحثين يوافقون على عدم الكشف عن هويات المشاركين</div>
+                    <div class="option" onclick="checkAnswer(this, false)">C) Anonymity applies to data, while confidentiality applies to people - المجهولية تنطبق على البيانات، بينما السرية تنطبق على الأشخاص</div>
+                    <div class="option" onclick="checkAnswer(this, false)">D) Confidentiality is stronger than anonymity - السرية أقوى من المجهولية</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: B) Anonymity means researchers cannot link participants to their data, while confidentiality means researchers agree not to reveal participants' identities</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Anonymity means that even the researcher doesn't know who provided the data<br>
+                            - Confidentiality means the researcher knows who provided the data but promises to keep it secret
+                        </div>
+                        <div class="arabic-side">
+                            - المجهولية تعني أن الباحث نفسه لا يعرف من قدم البيانات<br>
+                            - السرية تعني أن الباحث يعرف من قدم البيانات لكن يعد بالحفاظ عليها سرية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>What type of consent is appropriate for children ages 7-11?</h3>
+                <h4>ما نوع الموافقة المناسبة للأطفال الذين تتراوح أعمارهم بين 7-11 عامًا؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) Written consent - موافقة كتابية</div>
+                    <div class="option" onclick="checkAnswer(this, false)">B) Special consent - موافقة خاصة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">C) Oral assent - موافقة شفهية</div>
+                    <div class="option" onclick="checkAnswer(this, false)">D) Implied consent - موافقة ضمنية</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: C) Oral assent</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Oral assent is appropriate for children ages 7-11 years old<br>
+                            - Parental permission is still required in addition to the child's assent
+                        </div>
+                        <div class="arabic-side">
+                            - الموافقة الشفهية مناسبة للأطفال الذين تتراوح أعمارهم بين 7-11 عامًا<br>
+                            - لا يزال يتطلب إذنًا من الوالدين بالإضافة إلى موافقة الطفل
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Which of the following is NOT a required element of informed consent?</h3>
+                <h4>أي من العناصر التالية ليس عنصرًا مطلوبًا في الموافقة المستنيرة؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) Description of study procedures - وصف إجراءات الدراسة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">B) Potential risks - المخاطر المحتملة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">C) Right to refuse without penalty - الحق في الرفض دون عقوبة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">D) Guaranteed positive results - ضمان نتائج إيجابية</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: D) Guaranteed positive results</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Researchers cannot guarantee positive results as part of informed consent<br>
+                            - Informed consent must be honest about potential outcomes and risks
+                        </div>
+                        <div class="arabic-side">
+                            - لا يمكن للباحثين ضمان نتائج إيجابية كجزء من الموافقة المستنيرة<br>
+                            - يجب أن تكون الموافقة المستنيرة صادقة بشأن النتائج والمخاطر المحتملة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>What is research integrity?</h3>
+                <h4>ما هي نزاهة البحث؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) Following all research protocols exactly - اتباع جميع بروتوكولات البحث بدقة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">B) Publishing research in reputable journals - نشر البحث في مجلات موثوقة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">C) Adherence to moral code or ethical principles, academic standards and honesty - الالتزام بالمدونة الأخلاقية أو المبادئ الأخلاقية والمعايير الأكاديمية والأمانة</div>
+                    <div class="option" onclick="checkAnswer(this, false)">D) Having a large sample size - وجود حجم عينة كبير</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: C) Adherence to moral code or ethical principles, academic standards and honesty</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Research integrity involves adherence to moral and ethical principles<br>
+                            - It specifically prohibits falsification of data, plagiarism, and biased results
+                        </div>
+                        <div class="arabic-side">
+                            - نزاهة البحث تشمل الالتزام بالمبادئ الأخلاقية والأخلاقية<br>
+                            - تحظر بشكل خاص تزوير البيانات، والانتحال، والنتائج المتحيزة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Which principle of ethical consideration includes the right to self-determination?</h3>
+                <h4>أي مبدأ من مبادئ الاعتبار الأخلاقي يشمل الحق في تقرير المصير؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) Beneficence - الإحسان</div>
+                    <div class="option" onclick="checkAnswer(this, false)">B) Justice - العدالة</div>
+                    <div class="option" onclick="checkAnswer(this, true)">C) Respect for human dignity - احترام كرامة الإنسان</div>
+                    <div class="option" onclick="checkAnswer(this, false)">D) Confidentiality - السرية</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: C) Respect for human dignity</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Respect for human dignity includes the right to self-determination (absence of coercion)<br>
+                            - It also includes the right to full disclosure (absence of deception)
+                        </div>
+                        <div class="arabic-side">
+                            - احترام كرامة الإنسان يشمل الحق في تقرير المصير (غياب الإكراه)<br>
+                            - يشمل أيضًا الحق في الإفصاح الكامل (غياب الخداع)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>What is the purpose of debriefings after data collection?</h3>
+                <h4>ما هو الغرض من جلسات التفريغ بعد جمع البيانات؟</h4>
+                
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false)">A) To collect additional data - لجمع بيانات إضافية</div>
+                    <div class="option" onclick="checkAnswer(this, false)">B) To pay participants - لدفع المشاركين</div>
+                    <div class="option" onclick="checkAnswer(this, true)">C) To allow participants to ask questions or share concerns - للسماح للمشاركين بطرح الأسئلة أو مشاركة المخاوف</div>
+                    <div class="option" onclick="checkAnswer(this, false)">A) To publish the results - لنشر النتائج</div>
+                </div>
+                
+                <div class="explanation" style="display:none;">
+                    <h4>✅ Correct Answer: C) To allow participants to ask questions or share concerns</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            - Debriefings allow participants to ask questions or share concerns after data collection<br>
+                            - Researchers may also need to assist participants by making referrals to appropriate services
+                        </div>
+                        <div class="arabic-side">
+                            - جلسات التفريغ تسمح للمشاركين بطرح الأسئلة أو مشاركة المخاوف بعد جمع البيانات<br>
+                            - قد يحتاج الباحثون أيضًا إلى مساعدة المشاركين من خلال إحالتهم إلى خدمات مناسبة
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Exam Tricks -->
+    <div id="page4" class="page">
+        <h1>💡 Exam Tricks - تريكات الامتحان</h1>
+        
+        <div class="trick-card numbered-section">
+            <div class="numbered-item">
+                <h3>Q1 Analysis - تحليل السؤال الأول</h3>
+                <h4>What is the first principle of ethical consideration in research?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "first principle"<br>
+                            <strong>Why correct:</strong> Beneficence is always listed first in the Belmont Report principles<br>
+                            <strong>Memory tip:</strong> "B" for Beneficence comes first alphabetically
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "المبدأ الأول"<br>
+                            <strong>ليه صح:</strong> الإحسان دائمًا ما ي listed أولاً في مبادئ تقرير بلمونت<br>
+                            <strong>نصيحة للحفظ:</strong> "B" للإحسان يأتي أولاً أبجديًا
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q2 Analysis - تحليل السؤال الثاني</h3>
+                <h4>Which report established the three basic ethical principles for research?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "three basic ethical principles"<br>
+                            <strong>Why correct:</strong> The Belmont Report specifically established three principles: Beneficence, Respect for Human Dignity, and Justice<br>
+                            <strong>Memory tip:</strong> Belmont = Basic Ethical Principles
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "ثلاثة مبادئ أخلاقية أساسية"<br>
+                            <strong>ليه صح:</strong> تقرير بلمونت أ established تحديدًا ثلاثة مبادئ: الإحسان، واحترام كرامة الإنسان، والعدالة<br>
+                            <strong>نصيحة للحفظ:</strong> بلمونت = المبادئ الأخلاقية الأساسية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q3 Analysis - تحليل السؤال الثالث</h3>
+                <h4>What is the definition of an ethical dilemma in research?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "definition", "ethical dilemma"<br>
+                            <strong>Why correct:</strong> The definition specifically mentions "conflict between participants' rights and study requirements"<br>
+                            <strong>Memory tip:</strong> Dilemma = Conflict
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "تعريف"، "معضلة أخلاقية"<br>
+                            <strong>ليه صح:</strong> التعريف يذكر تحديدًا "صراع بين حقوق المشاركين ومتطلبات الدراسة"<br>
+                            <strong>نصيحة للحفظ:</strong> المعضلة = الصراع
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q4 Analysis - تحليل السؤال الرابع</h3>
+                <h4>Which of the following is NOT considered a vulnerable group in research?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "NOT", "vulnerable group"<br>
+                            <strong>Why correct:</strong> Healthy adult volunteers are specifically not mentioned in the list of vulnerable groups<br>
+                            <strong>Memory tip:</strong> Vulnerable = those who need extra protection
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "ليس"، "مجموعة ضعيفة"<br>
+                            <strong>ليه صح:</strong> المتطوعون البالغون الأصحاء غير مذكورين تحديدًا في قائمة المجموعات الضعيفة<br>
+                            <strong>نصيحة للحفظ:</strong> الضعيف = أولئك الذين يحتاجون حماية إضافية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q5 Analysis - تحليل السؤال الخامس</h3>
+                <h4>What is the difference between anonymity and confidentiality?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "difference", "anonymity", "confidentiality"<br>
+                            <strong>Why correct:</strong> The key difference is whether the researcher knows the participant's identity<br>
+                            <strong>Memory tip:</strong> Anonymity = No one knows; Confidentiality = Researcher knows but keeps secret
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "الفرق"، "المجهولية"، "السرية"<br>
+                            <strong>ليه صح:</strong> الفرق الرئيسي هو ما إذا كان الباحث يعرف هوية المشارك<br>
+                            <strong>نصيحة للحفظ:</strong> المجهولية = لا أحد يعرف؛ السرية = الباحث يعرف لكن يحافظ على السر
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q6 Analysis - تحليل السؤال السادس</h3>
+                <h4>What type of consent is appropriate for children ages 7-11?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "consent", "children ages 7-11"<br>
+                            <strong>Why correct:</strong> The lecture specifically states that oral assent is appropriate for ages 7-11<br>
+                            <strong>Memory tip:</strong> Younger children = Oral; Older children = Written
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "موافقة"، "أطفال ages 7-11"<br>
+                            <strong>ليه صح:</strong> المحاضرة تنص تحديدًا على أن الموافقة الشفهية مناسبة للأعمار 7-11<br>
+                            <strong>نصيحة للحفظ:</strong> الأطفال الأصغر سنًا = شفهي؛ الأطفال الأكبر سنًا = كتابي
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q7 Analysis - تحليل السؤال السابع</h3>
+                <h4>Which of the following is NOT a required element of informed consent?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "NOT", "required element", "informed consent"<br>
+                            <strong>Why correct:</strong> Researchers cannot guarantee positive results as part of informed consent<br>
+                            <strong>Memory tip:</strong> Informed consent must be honest about potential outcomes
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "ليس"، "عنصر مطلوب"، "موافقة مستنيرة"<br>
+                            <strong>ليه صح:</strong> لا يمكن للباحثين ضمان نتائج إيجابية كجزء من الموافقة المستنيرة<br>
+                            <strong>نصيحة للحفظ:</strong> الموافقة المستنيرة يجب أن تكون صادقة بشأن النتائج المحتملة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q8 Analysis - تحليل السؤال الثامن</h3>
+                <h4>What is research integrity?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "research integrity"<br>
+                            <strong>Why correct:</strong> The definition specifically mentions "adherence to moral code or ethical principles"<br>
+                            <strong>Memory tip:</strong> Integrity = Honesty + Ethics
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "نزاهة البحث"<br>
+                            <strong>ليه صح:</strong> التعريف يذكر تحديدًا "الالتزام بالمدونة الأخلاقية أو المبادئ الأخلاقية"<br>
+                            <strong>نصيحة للحفظ:</strong> النزاهة = الأمانة + الأخلاق
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q9 Analysis - تحليل السؤال التاسع</h3>
+                <h4>Which principle of ethical consideration includes the right to self-determination?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "principle", "self-determination"<br>
+                            <strong>Why correct:</strong> The lecture specifically states that "Respect for human dignity" includes the right to self-determination<br>
+                            <strong>Memory tip:</strong> Dignity = Self-determination
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "مبدأ"، "تقرير المصير"<br>
+                            <strong>ليه صح:</strong> المحاضرة تنص تحديدًا على أن "احترام كرامة الإنسان" يشمل الحق في تقرير المصير<br>
+                            <strong>نصيحة للحفظ:</strong> الكرامة = تقرير المصير
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Q10 Analysis - تحليل السؤال العاشر</h3>
+                <h4>What is the purpose of debriefings after data collection?</h4>
+                
+                <div class="trick-explanation">
+                    <h4>🔍 How to solve?</h4>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            <strong>Keywords:</strong> "purpose", "debriefings"<br>
+                            <strong>Why correct:</strong> The lecture specifically states that debriefings allow participants to ask questions or share concerns<br>
+                            <strong>Memory tip:</strong> Debrief = Explain and Answer Questions
+                        </div>
+                        <div class="arabic-side">
+                            <strong>الكلمات المفتاحية:</strong> "الغرض"، "جلسات التفريغ"<br>
+                            <strong>ليه صح:</strong> المحاضرة تنص تحديدًا على أن جلسات التفريغ تسمح للمشاركين بطرح الأسئلة أو مشاركة المخاوف<br>
+                            <strong>نصيحة للحفظ:</strong> التفريغ = الشرح والإجابة على الأسئلة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Answer Keys -->
+            <div class="keywords-master-box">
+                <h2>🔑 Answer Keys - مفاتيح الحل</h2>
+                <p style="text-align:center; font-size:1.3rem; margin-bottom:2rem;">
+                    <strong>شفت الكلمة دي؟ = الإجابة كذا</strong>
+                </p>
+                
+                <div class="keyword-grid">
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>First / Principle / Basic</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Beneficence</div>
+                            <div class="arabic-side">→ الإجابة = الإحسان</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Three principles / Report</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Belmont Report</div>
+                            <div class="arabic-side">→ الإجابة = تقرير بلمونت</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Definition / Dilemma</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Conflict between rights and requirements</div>
+                            <div class="arabic-side">→ الإجابة = صراع بين الحقوق والمتطلبات</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>NOT vulnerable / Healthy</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Healthy adult volunteers</div>
+                            <div class="arabic-side">→ الإجابة = متطوعون بالغون أصحاء</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Difference / Anonymity vs Confidentiality</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Researcher knowing identity</div>
+                            <div class="arabic-side">→ الإجابة = معرفة الباحث للهوية</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Children 7-11 / Consent</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Oral assent</div>
+                            <div class="arabic-side">→ الإجابة = موافقة شفهية</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>NOT required / Informed consent</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Guaranteed positive results</div>
+                            <div class="arabic-side">→ الإجابة = ضمان نتائج إيجابية</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Research integrity</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Adherence to moral code</div>
+                            <div class="arabic-side">→ الإجابة = الالتزام بالمدونة الأخلاقية</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Self-determination</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Respect for human dignity</div>
+                            <div class="arabic-side">→ الإجابة = احترام كرامة الإنسان</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-item">
+                        <div class="keyword-header">
+                            <span class="keyword-icon">🔴</span>
+                            <h4>Purpose / Debriefings</h4>
+                        </div>
+                        <div class="dual-text-row">
+                            <div class="english-side">→ Answer = Allow participants to ask questions</div>
+                            <div class="arabic-side">→ الإجابة = السماح للمشاركين بطرح الأسئلة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Final Review -->
+    <div id="page5" class="page">
+        <h1>📝 Final Review - المراجعة النهائية</h1>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Ethical Considerations in Nursing Research (الاعتبارات الأخلاقية في أبحاث التمريض)</h2>
+            
+            <div class="numbered-item">
+                <h3>Introduction (مقدمة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - In any research with human beings or animals, researchers must address ethical issues<br>
+                        - Ethical concerns are especially prominent in nursing research because the line between practice and data collection can be blurred<br>
+                        - Ethical dilemmas occur when participants' rights conflict with study requirements
+                    </div>
+                    <div class="arabic-side">
+                        - في أي بحث ي involve البشر أو الحيوانات، يجب على الباحثين معالجة القضايا الأخلاقية<br>
+                        - المخاوف الأخلاقية بارزة بشكل خاص في أبحاث التمريض لأن الخط الفاصل بين الممارسة وجمع البيانات يمكن أن يكون غير واضح<br>
+                        - تحدث المعضلات الأخلاقية عندما تتعارض حقوق المشاركين مع متطلبات الدراسة
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Codes of Ethics (مدونات الأخلاق)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Professional disciplines have developed guidelines or codes to maintain ethical standards<br>
+                        - The Belmont Report (1978) established three basic ethical principles for research
+                    </div>
+                    <div class="arabic-side">
+                        - طورت التخصصات المهنية إرشادات أو مدونات للحفاظ على المعايير الأخلاقية<br>
+                        - تقرير بلمونت (1978) أ established ثلاثة مبادئ أخلاقية أساسية للبحث
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>The Three Ethical Principles (المبادئ الأخلاقية الثلاثة)</h2>
+            
+            <div class="numbered-item">
+                <h3>1. Beneficence (الإحسان)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Imposes a duty to minimize harm and maximize benefits<br>
+                        - "Above all, do no harm"<br>
+                        - Includes right to freedom from harm and protection from exploitation
+                    </div>
+                    <div class="arabic-side">
+                        - يفرض واجبًا لتقليل الضرر وتعظيم الفوائد<br>
+                        - "فوق كل شيء، لا تسبب ضررًا"<br>
+                        - يشمل الحق في الحرية من الأذى والحماية من الاستغلال
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>2. Respect for Human Dignity (احترام كرامة الإنسان)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Includes right to self-determination (absence of coercion)<br>
+                        - Includes right to full disclosure (absence of deception)
+                    </div>
+                    <div class="arabic-side">
+                        - يشمل الحق في تقرير المصير (غياب الإكراه)<br>
+                        - يشمل الحق في الإفصاح الكامل (غياب الخداع)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>3. Justice (العدالة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Includes right to fair treatment<br>
+                        - Concerns equitable distribution of benefits and burdens<br>
+                        - Includes right to privacy (confidentiality, anonymity)
+                    </div>
+                    <div class="arabic-side">
+                        - يشمل الحق في المعاملة العادلة<br>
+                        - يتعلق بالتوزيع العادل للفوائد والأعباء<br>
+                        - يشمل الحق في الخصوصية (السرية، المجهولية)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Procedures for Protecting Participants (إجراءات حماية المشاركين)</h2>
+            
+            <div class="numbered-item">
+                <h3>Key Procedures (الإجراءات الرئيسية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        1. Risk-benefit assessments<br>
+                        2. Informed consent<br>
+                        3. Confidentiality procedures<br>
+                        4. Debriefings and referrals<br>
+                        5. Treatment of vulnerable groups<br>
+                        6. External reviews<br>
+                        7. Ethical issues in animal research
+                    </div>
+                    <div class="arabic-side">
+                        1. تقييمات المخاطر والفوائد<br>
+                        2. الموافقة المستنيرة<br>
+                        3. إجراءات السرية<br>
+                        4. جلسات التفريغ والإحالات<br>
+                        5. معاملة المجموعات الضعيفة<br>
+                        6. المراجعات الخارجية<br>
+                        7. القضايا الأخلاقية في بحث الحيوانات
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Confidentiality vs Anonymity (السرية مقابل المجهولية)</h2>
+            
+            <div class="numbered-item">
+                <h3>Key Differences (الفروقات الرئيسية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Anonymity: Researchers cannot link participants to their data<br>
+                        - Confidentiality: Researchers know who provided data but agree not to reveal identities<br>
+                        - Both are important for protecting participant privacy
+                    </div>
+                    <div class="arabic-side">
+                        - المجهولية: لا يمكن للباحثين ربط المشاركين ببياناتهم<br>
+                        - السرية: الباحثون يعرفون من قدم البيانات لكن يوافقون على عدم الكشف عن الهويات<br>
+                        - كلاهما مهم لحماية خصوصية المشاركين
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Vulnerable Groups (المجموعات الضعيفة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Who is Considered Vulnerable? (من يعتبر ضعيفًا؟)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Children<br>
+                        - Mentally or emotionally disabled people<br>
+                        - Severely ill or physically disabled people<br>
+                        - Terminally ill people<br>
+                        - Institutionalized people<br>
+                        - Pregnant women
+                    </div>
+                    <div class="arabic-side">
+                        - الأطفال<br>
+                        - الأشخاص المعاقون عقليًا أو عاطفيًا<br>
+                        - الأشخاص المرضى بشدة أو المعاقون جسديًا<br>
+                        - الأشخاص في المرحلة النهائية من المرض<br>
+                        - الأشخاص المؤسسون<br>
+                        - النساء الحوامل
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Research Integrity (نزاهة البحث)</h2>
+            
+            <div class="numbered-item">
+                <h3>Definition and Requirements (التعريف والمتطلبات)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Adherence to moral code, ethical principles, academic standards, and honesty<br>
+                        - Strictly no falsification of data or results<br>
+                        - No plagiarism<br>
+                        - No biased results
+                    </div>
+                    <div class="arabic-side">
+                        - الالتزام بالمدونة الأخلاقية، والمبادئ الأخلاقية، والمعايير الأكاديمية، والأمانة<br>
+                        - بشكل صارم لا تزوير للبيانات أو النتائج<br>
+                        - لا انتحال<br>
+                        - لا نتائج متحيزة
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Informed Consent (الموافقة المستنيرة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Key Elements (العناصر الرئيسية)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Participants have adequate information<br>
+                        - Participants can comprehend the information<br>
+                        - Participants have free choice to participate or withdraw<br>
+                        - Usually documented with a signed consent form
+                    </div>
+                    <div class="arabic-side">
+                        - المشاركون لديهم معلومات كافية<br>
+                        - يمكن للمشاركين فهم المعلومات<br>
+                        - المشاركون لديهم خيار حر للمشاركة أو الانسحاب<br>
+                        - عادة ما توثق بنموذج موافقة موقع
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h3>Types of Consent (أنواع الموافقة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Informed consent (standard for adults)<br>
+                        - Implied consent (e.g., self-administered questionnaires)<br>
+                        - Process consent (renegotiated over time)<br>
+                        - Oral assent (ages 7-11)<br>
+                        - Written assent (ages 12-15)<br>
+                        - Special consent (ages 16-17)
+                    </div>
+                    <div class="arabic-side">
+                        - الموافقة المستنيرة (معيار للبالغين)<br>
+                        - الموافقة الضمنية (مثل الاستبيانات التي يديرها المشارك بنفسه)<br>
+                        - الموافقة العملية (إعادة التفاوض بمرور الوقت)<br>
+                        - الموافقة الشفهية (أعمار 7-11)<br>
+                        - الموافقة الكتابية (أعمار 12-15)<br>
+                        - الموافقة الخاصة (أعمار 16-17)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="concept-slide numbered-section">
+            <h2>Contents of Informed Consent (محتويات الموافقة المستنيرة)</h2>
+            
+            <div class="numbered-item">
+                <h3>Required Information (المعلومات المطلوبة)</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        - Researcher identification<br>
+                        - Subject selection process<br>
+                        - Purpose of study<br>
+                        - Study procedures<br>
+                        - Potential risks<br>
+                        - Compensation (if any)<br>
+                        - Alternative procedures (if any)<br>
+                        - Anonymity and confidentiality assurance<br>
+                        - Right to refuse without penalty<br>
+                        - Offer to answer inquiries<br>
+                        - Means of obtaining study results
+                    </div>
+                    <div class="arabic-side">
+                        - تحديد الباحث<br>
+                        - عملية اختيار الموضوع<br>
+                        - غرض الدراسة<br>
+                        - إجراءات الدراسة<br>
+                        - المخاطر المحتملة<br>
+                        - التعويض (إن وجد)<br>
+                        - الإجراءات البديلة (إن وجدت)<br>
+                        - ضمان المجهولية والسرية<br>
+                        - الحق في الرفض دون عقوبة<br>
+                        - عرض للإجابة على الاستفسارات<br>
+                        - وسائل الحصول على نتائج الدراسة
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Key Comparisons -->
+    <div id="page6" class="page">
+        <h1>🔄 Key Comparisons - أهم المقارنات</h1>
+        
+        <div class="comparison-container numbered-section">
+            <div class="numbered-item">
+                <h2>Comparison 1</h2>
+                <h3>Anonymity vs Confidentiality</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Anonymity</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">Confidentiality</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Definition:</h4>
+                            <p>Researchers cannot link participants to their data</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Definition:</h4>
+                            <p>Researchers agree not to reveal participants' identities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>التعريف:</h4>
+                            <p>لا يمكن للباحثين ربط المشاركين ببياناتهم</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>التعريف:</h4>
+                            <p>يوافق الباحثون على عدم الكشف عن هويات المشاركين</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Researcher knowledge:</h4>
+                            <p>Researcher doesn't know who provided data</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Researcher knowledge:</h4>
+                            <p>Researcher knows who provided data</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>معرفة الباحث:</h4>
+                            <p>الباحث لا يعرف من قدم البيانات</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>معرفة الباحث:</h4>
+                            <p>الباحث يعرف من قدم البيانات</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Example:</h4>
+                            <p>Anonymous surveys where no identifying information is collected</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Example:</h4>
+                            <p>Interviews where names are known but kept confidential</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>مثال:</h4>
+                            <p>استبيانات مجهولة حيث لا يتم جمع معلومات تحديد الهوية</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>مثال:</h4>
+                            <p>مقابلات حيث تكون الأسماء معروفة ولكن تبقى سرية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h2>Comparison 2</h2>
+                <h3>Types of Consent for Minors</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Oral Assent (7-11)</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">Written Assent (12-15)</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Age group:</h4>
+                            <p>Children ages 7-11</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Age group:</h4>
+                            <p>Children ages 12-15</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الفئة العمرية:</h4>
+                            <p>أطفال ages 7-11</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الفئة العمرية:</h4>
+                            <p>أطفال ages 12-15</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Format:</h4>
+                            <p>Verbal agreement</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Format:</h4>
+                            <p>Written agreement in age-appropriate language</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>التنسيق:</h4>
+                            <p>موافقة شفهية</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>التنسيق:</h4>
+                            <p>موافقة كتابية بلغة مناسبة للعمر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Parental permission:</h4>
+                            <p>Still required</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Parental permission:</h4>
+                            <p>Still required</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>إذن الوالدين:</h4>
+                            <p>لا يزال مطلوبًا</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>إذن الوالدين:</h4>
+                            <p>لا يزال مطلوبًا</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h2>Comparison 3</h2>
+                <h3>Three Ethical Principles</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Beneficence</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">Respect for Human Dignity</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Focus:</h4>
+                            <p>Minimizing harm and maximizing benefits</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Focus:</h4>
+                            <p>Respecting autonomy and self-determination</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>التركيز:</h4>
+                            <p>تقليل الضرر وتعظيم الفوائد</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>التركيز:</h4>
+                            <p>احترام الاستقلالية وتقرير المصير</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Key right:</h4>
+                            <p>Freedom from harm and discomfort</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Key right:</h4>
+                            <p>Self-determination and full disclosure</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>الحق الرئيسي:</h4>
+                            <p>الحرية من الأذى وعدم الراحة</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>الحق الرئيسي:</h4>
+                            <p>تقرير المصير والإفصاح الكامل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <h2>Comparison 4</h2>
+                <h3>Research Integrity Violations</h3>
+                
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-title-en">Falsification</div>
+                        <div class="comparison-vs">VS</div>
+                        <div class="comparison-title-ar">Plagiarism</div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Definition:</h4>
+                            <p>Manipulating research data or results</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Definition:</h4>
+                            <p>Using someone else's work without credit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>التعريف:</h4>
+                            <p>التلاعب ببيانات البحث أو النتائج</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>التعريف:</h4>
+                            <p>استخدام عمل شخص آخر دون إشارة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-cell-left">
+                            <h4>Example:</h4>
+                            <p>Changing data values to support hypothesis</p>
+                        </div>
+                        <div class="comparison-cell-right">
+                            <h4>Example:</h4>
+                            <p>Copying text from another source without citation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row-ar">
+                        <div class="comparison-cell-left-ar">
+                            <h4>مثال:</h4>
+                            <p>تغيير قيم البيانات لدعم الفرضية</p>
+                        </div>
+                        <div class="comparison-cell-right-ar">
+                            <h4>مثال:</h4>
+                            <p>نسخ نص من مصدر آخر دون إشارة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Audio Dictionary -->
+    <div id="page7" class="page">
+        <h1>🔊 Audio Dictionary - القاموس الصوتي</h1>
+        
+        <div class="numbered-section">
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Ethical Dilemma</h3>
+                    <h4>المعضلة الأخلاقية</h4>
+                    <button class="speak-btn" onclick="speakText('Ethical Dilemma')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            A situation in which the rights of study participants are in direct conflict with requirements of a study
+                        </div>
+                        <div class="arabic-side">
+                            موقف تكون فيه حقوق المشاركين في الدراسة في تعارض مباشر مع متطلبات الدراسة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Belmont Report</h3>
+                    <h4>تقرير بلمونت</h4>
+                    <button class="speak-btn" onclick="speakText('Belmont Report')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            A 1978 report that established three basic ethical principles for research: Beneficence, Respect for Human Dignity, and Justice
+                        </div>
+                        <div class="arabic-side">
+                            تقرير عام 1978 أ established ثلاثة مبادئ أخلاقية أساسية للبحث: الإحسان، واحترام كرامة الإنسان، والعدالة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Beneficence</h3>
+                    <h4>الإحسان</h4>
+                    <button class="speak-btn" onclick="speakText('Beneficence')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The principle that imposes a duty on researchers to minimize harm and maximize benefits
+                        </div>
+                        <div class="arabic-side">
+                            المبدأ الذي يفرض واجبًا على الباحثين لتقليل الضرر وتعظيم الفوائد
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Self-determination</h3>
+                    <h4>تقرير المصير</h4>
+                    <button class="speak-btn" onclick="speakText('Self-determination')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The right of individuals to make their own decisions without coercion
+                        </div>
+                        <div class="arabic-side">
+                            حق الأفراد في اتخاذ قراراتهم الخاصة دون إكراه
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Full Disclosure</h3>
+                    <h4>الإفصاح الكامل</h4>
+                    <button class="speak-btn" onclick="speakText('Full Disclosure')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The practice of providing complete information about a study to participants
+                        </div>
+                        <div class="arabic-side">
+                            ممارسة توفير معلومات كاملة عن دراسة للمشاركين
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Justice</h3>
+                    <h4>العدالة</h4>
+                    <button class="speak-btn" onclick="speakText('Justice')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The principle that includes participants' right to fair treatment and privacy
+                        </div>
+                        <div class="arabic-side">
+                            المبدأ الذي يشمل حق المشاركين في المعاملة العادلة والخصوصية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Anonymity</h3>
+                    <h4>المجهولية</h4>
+                    <button class="speak-btn" onclick="speakText('Anonymity')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            When researchers cannot link participants to their data
+                        </div>
+                        <div class="arabic-side">
+                            عندما لا يمكن للباحثين ربط المشاركين ببياناتهم
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Confidentiality</h3>
+                    <h4>السرية</h4>
+                    <button class="speak-btn" onclick="speakText('Confidentiality')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            When researchers agree not to reveal the identity of participants
+                        </div>
+                        <div class="arabic-side">
+                            عندما يوافق الباحثون على عدم الكشف عن هوية المشاركين
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Debriefing</h3>
+                    <h4>التفريغ</h4>
+                    <button class="speak-btn" onclick="speakText('Debriefing')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Sessions following data collection where participants can ask questions or share concerns
+                        </div>
+                        <div class="arabic-side">
+                            جلسات بعد جمع البيانات حيث يمكن للمشاركين طرح الأسئلة أو مشاركة المخاوف
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Vulnerable Subjects</h3>
+                    <h4>المشاركون الضعفاء</h4>
+                    <button class="speak-btn" onclick="speakText('Vulnerable Subjects')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Study participants who require special protections due to inability to give informed consent or high risk of side effects
+                        </div>
+                        <div class="arabic-side">
+                            مشاركون في الدراسة يحتاجون إلى حماية خاصة بسبب عدم القدرة على إعطاء موافقة مستنيرة أو خطر عالٍ من الآثار الجانبية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Research Integrity</h3>
+                    <h4>نزاهة البحث</h4>
+                    <button class="speak-btn" onclick="speakText('Research Integrity')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Adherence to moral code or ethical principles, academic standards and honesty
+                        </div>
+                        <div class="arabic-side">
+                            الالتزام بالمدونة الأخلاقية أو المبادئ الأخلاقية والمعايير الأكاديمية والأمانة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Informed Consent</h3>
+                    <h4>الموافقة المستنيرة</h4>
+                    <button class="speak-btn" onclick="speakText('Informed Consent')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Process where participants have adequate information about research, can comprehend it, and have free choice to participate
+                        </div>
+                        <div class="arabic-side">
+                            عملية حيث يكون لدى المشاركين معلومات كافية عن البحث، يمكنهم فهمها، ولديهم خيار حر للمشاركة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Implied Consent</h3>
+                    <h4>الموافقة الضمنية</h4>
+                    <button class="speak-btn" onclick="speakText('Implied Consent')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Consent that is not explicitly given but inferred from actions, such as completing a self-administered questionnaire
+                        </div>
+                        <div class="arabic-side">
+                            موافقة لا ت given بشكل صريح ولكن تستنتج من الأفعال، مثل إكمال استبيان يديره المشارك بنفسه
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Process Consent</h3>
+                    <h4>الموافقة العملية</h4>
+                    <button class="speak-btn" onclick="speakText('Process Consent')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Consent that is renegotiated over time, often used in qualitative studies
+                        </div>
+                        <div class="arabic-side">
+                            موافقة يتم إعادة التفاوض عليها بمرور الوقت، غالبًا ما تستخدم في الدراسات النوعية
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Oral Assent</h3>
+                    <h4>الموافقة الشفهية</h4>
+                    <button class="speak-btn" onclick="speakText('Oral Assent')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Verbal agreement from children ages 7-11 to participate in research, with parental permission still required
+                        </div>
+                        <div class="arabic-side">
+                            موافقة شفهية من الأطفال الذين تتراوح أعمارهم بين 7-11 عامًا للمشاركة في البحث، مع استمرار الحاجة إلى إذن الوالدين
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Written Assent</h3>
+                    <h4>الموافقة الكتابية</h4>
+                    <button class="speak-btn" onclick="speakText('Written Assent')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Written agreement from children ages 12-15 to participate in research, written in age-appropriate language
+                        </div>
+                        <div class="arabic-side">
+                            موافقة كتابية من الأطفال الذين تتراوح أعمارهم بين 12-15 عامًا للمشاركة في البحث، مكتوبة بلغة مناسبة للعمر
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Special Consent</h3>
+                    <h4>الموافقة الخاصة</h4>
+                    <button class="speak-btn" onclick="speakText('Special Consent')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Form designed for children ages 16-17, designed for both the child and parent
+                        </div>
+                        <div class="arabic-side">
+                            نموذج مصمم للأطفال الذين تتراوح أعمارهم بين 16 و 17 عامًا، مصمم لكل من الطفل والوالد
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Falsification</h3>
+                    <h4>التزوير</h4>
+                    <button class="speak-btn" onclick="speakText('Falsification')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Manipulating research data, equipment, or processes or changing or omitting data
+                        </div>
+                        <div class="arabic-side">
+                            التلاعب ببيانات البحث أو المعدات أو العمليات أو تغيير أو حذف البيانات
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="glossary-item">
+                    <h3>Plagiarism</h3>
+                    <h4>الانتحال</h4>
+                    <button class="speak-btn" onclick="speakText('Plagiarism')">🔊 Pronounce</button>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Using someone else's work, ideas, or words without giving proper credit
+                        </div>
+                        <div class="arabic-side">
+                            استخدام عمل شخص آخر أو أفكاره أو كلماته دون إعطاء الائتمان المناسب
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 8: Important Numbers -->
+    <div id="page8" class="page">
+        <h1>🔢 Important Numbers - الأرقام المهمة</h1>
+        
+        <div class="numbered-section">
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Year of Belmont Report</h3>
+                    <h4>عام تقرير بلمونت</h4>
+                    <div class="number-highlight">1978</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The Belmont Report was published in 1978, establishing three basic ethical principles for research
+                        </div>
+                        <div class="arabic-side">
+                            نشر تقرير بلمونت في عام 1978، وأ established ثلاثة مبادئ أخلاقية أساسية للبحث
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Ethical Principles</h3>
+                    <h4>عدد المبادئ الأخلاقية</h4>
+                    <div class="number-highlight">3</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            The Belmont Report established three basic ethical principles: Beneficence, Respect for Human Dignity, and Justice
+                        </div>
+                        <div class="arabic-side">
+                            أ established تقرير بلمونت ثلاثة مبادئ أخلاقية أساسية: الإحسان، واحترام كرامة الإنسان، والعدالة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Vulnerable Groups</h3>
+                    <h4>عدد المجموعات الضعيفة</h4>
+                    <div class="number-highlight">6</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Six groups are considered vulnerable in research: Children, mentally/emotionally disabled people, severely ill/physically disabled people, terminally ill people, institutionalized people, and pregnant women
+                        </div>
+                        <div class="arabic-side">
+                            تعتبر ست مجموعات ضعيفة في البحث: الأطفال، والأشخاص المعاقون عقليًا/عاطفيًا، والأشخاص المرضى بشدة/المعاقون جسديًا، والأشخاص في المرحلة النهائية من المرض، والأشخاص المؤسسون، والنساء الحوامل
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Age Range for Oral Assent</h3>
+                    <h4>نطاق العمر للموافقة الشفهية</h4>
+                    <div class="number-highlight">7-11</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Oral assent is appropriate for children ages 7-11 years old, with parental permission still required
+                        </div>
+                        <div class="arabic-side">
+                            الموافقة الشفهية مناسبة للأطفال الذين تتراوح أعمارهم بين 7-11 عامًا، مع استمرار الحاجة إلى إذن الوالدين
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Age Range for Written Assent</h3>
+                    <h4>نطاق العمر للموافقة الكتابية</h4>
+                    <div class="number-highlight">12-15</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Written assent is required for children ages 12-15, written in age-appropriate language
+                        </div>
+                        <div class="arabic-side">
+                            الموافقة الكتابية مطلوبة للأطفال الذين تتراوح أعمارهم بين 12-15 عامًا، مكتوبة بلغة مناسبة للعمر
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Age Range for Special Consent</h3>
+                    <h4>نطاق العمر للموافقة الخاصة</h4>
+                    <div class="number-highlight">16-17</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Special consent forms are designed for children ages 16-17, designed for both the child and parent
+                        </div>
+                        <div class="arabic-side">
+                            نماذج الموافقة الخاصة مصممة للأطفال الذين تتراوح أعمارهم بين 16 و 17 عامًا، مصممة لكل من الطفل والوالد
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Procedures for Protecting Participants</h3>
+                    <h4>عدد إجراءات حماية المشاركين</h4>
+                    <div class="number-highlight">7</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Seven procedures for protecting study participants: Risk-benefit assessments, Informed consent, Confidentiality procedures, Debriefings and referrals, Treatment of vulnerable groups, External reviews, and Ethical issues in animal research
+                        </div>
+                        <div class="arabic-side">
+                            سبعة إجراءات لحماية المشاركين في الدراسة: تقييمات المخاطر والفوائد، والموافقة المستنيرة، وإجراءات السرية، وجلسات التفريغ والإحالات، ومعاملة المجموعات الضعيفة، والمراجعات الخارجية، والقضايا الأخلاقية في بحث الحيوانات
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="numbered-item">
+                <div class="number-card">
+                    <h3>Number of Key Contents in Informed Consent</h3>
+                    <h4>عدد المحتويات الرئيسية في الموافقة المستنيرة</h4>
+                    <div class="number-highlight">11</div>
+                    <div class="dual-text-row">
+                        <div class="english-side">
+                            Eleven key contents of informed consent: Researcher identification, Subject selection process, Purpose of study, Study procedures, Potential risks, Compensation, Alternative procedures, Anonymity and confidentiality, Right to refuse, Offer to answer inquiries, and Means of obtaining study results
+                        </div>
+                        <div class="arabic-side">
+                            أحد عشر محتوى رئيسيًا للموافقة المستنيرة: تحديد الباحث، وعملية اختيار الموضوع، وغرض الدراسة، وإجراءات الدراسة، والمخاطر المحتملة، والتعويض، والإجراءات البديلة، والمجهولية والسرية، والحق في الرفض، وعرض للإجابة على الاستفسارات، ووسائل الحصول على نتائج الدراسة
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="font-size:1.8rem; margin-bottom:1.5rem;">📞 تواصل معنا - Contact Us</h3>
+            
+            <div class="contact-links">
+                <a href="https://wa.me/201121833902" target="_blank" class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <span class="contact-text">WhatsApp - واتساب</span>
+                    <span class="contact-number">01121833902</span>
+                </a>
+                
+                <a href="tel:+201012575443" class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span class="contact-text">Call - اتصال</span>
+                    <span class="contact-number">01012575443</span>
+                </a>
+                
+                <a href="https://www.facebook.com/share/1CjgYdbne7/" target="_blank" class="contact-item">
+                    <span class="contact-icon">👤</span>
+                    <span class="contact-text">Facebook - فيسبوك</span>
+                    <span class="contact-number">تابعنا</span>
+                </a>
+            </div>
+            
+            <div class="footer-dedication">
+                <div class="dedication-icon">🤲</div>
+                <h3>صدقة جارية</h3>
+                <p>
+                    اللهم اجعل هذا العمل في ميزان حسناتي<br>
+                    وصدقة جارية لعمتي رحمة الله عليها<br>
+                    ولجميع المسلمين والمسلمات<br>
+                    الأحياء منهم والأموات<br><br>
+                    
+                    <strong>اللهم اغفر لهم وارحمهم وعافهم واعف عنهم<br>
+                    وأكرم نزلهم ووسع مدخلهم<br>
+                    واغسلهم بالماء والثلج والبرد<br>
+                    ونقهم من الخطايا كما ينقى الثوب الأبيض من الدنس<br>
+                    وأبدلهم داراً خيراً من دارهم وأهلاً خيراً من أهلهم<br>
+                    وأدخلهم الجنة وأعذهم من عذاب القبر ومن عذاب النار<br>
+                    واجعل قبورهم روضة من رياض الجنة</strong><br><br>
+                    
+                    آمين يا رب العالمين 🤲
+                </p>
+            </div>
+            
+            <div class="footer-developer">
+                <p style="font-size:1.3rem; font-weight:700; margin-top:3rem;">
+                    Developed with ❤️ by <span style="background: linear-gradient(135deg, #FFD700, #FF6B6B); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Mohamed Salah</span>
+                </p>
+                <p style="font-size:1.1rem; margin-top:0.5rem; opacity:0.9;">
+                    © 2025 - All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Flashcards Data
+        const flashcardsData = [
+            {
+                front: "Ethical Dilemma",
+                back: {
+                    term: "Ethical Dilemma",
+                    translation: "المعضلة الأخلاقية",
+                    english: "- A situation in which the rights of study participants are in direct conflict with requirements of a study<br>- Example: Does a new medication prolong life in patients with AIDS?",
+                    arabic: "- موقف تكون فيه حقوق المشاركين في الدراسة في تعارض مباشر مع متطلبات الدراسة<br>- مثال: هل يطيل دواء جديد حياة مرضى الإيدز؟"
+                }
+            },
+            {
+                front: "Belmont Report",
+                back: {
+                    term: "Belmont Report",
+                    translation: "تقرير بلمونت",
+                    english: "- A 1978 report that established three basic ethical principles for research<br>- Principles: Beneficence, Respect for Human Dignity, Justice",
+                    arabic: "- تقرير عام 1978 أ established ثلاثة مبادئ أخلاقية أساسية للبحث<br>- المبادئ: الإحسان، واحترام كرامة الإنسان، والعدالة"
+                }
+            },
+            {
+                front: "Beneficence",
+                back: {
+                    term: "Beneficence",
+                    translation: "الإحسان",
+                    english: "- Imposes a duty on researchers to minimize harm and maximize benefits<br>- Above all, do no harm",
+                    arabic: "- يفرض واجبًا على الباحثين لتقليل الضرر وتعظيم الفوائد<br>- فوق كل شيء، لا تسبب ضررًا"
+                }
+            },
+            {
+                front: "Respect for Human Dignity",
+                back: {
+                    term: "Respect for Human Dignity",
+                    translation: "احترام كرامة الإنسان",
+                    english: "- Includes the right to self-determination (absence of coercion)<br>- Includes the right to full disclosure (absence of deception)",
+                    arabic: "- يشمل الحق في تقرير المصير (غياب الإكراه)<br>- يشمل الحق في الإفصاح الكامل (غياب الخداع)"
+                }
+            },
+            {
+                front: "Justice",
+                back: {
+                    term: "Justice",
+                    translation: "العدالة",
+                    english: "- Includes participants' right to fair treatment<br>- Includes participants' right to privacy (confidentiality, anonymity)",
+                    arabic: "- يشمل حق المشاركين في المعاملة العادلة<br>- يشمل حق المشاركين في الخصوصية (السرية، المجهولية)"
+                }
+            },
+            {
+                front: "Anonymity",
+                back: {
+                    term: "Anonymity",
+                    translation: "المجهولية",
+                    english: "- Researchers cannot link participants to their data<br>- Researcher or reader is not even aware of the identity of the respondents",
+                    arabic: "- لا يمكن للباحثين ربط المشاركين ببياناتهم<br>- الباحث أو القارئ ليس على علم حتى بهوية المستجيبين"
+                }
+            },
+            {
+                front: "Confidentiality",
+                back: {
+                    term: "Confidentiality",
+                    translation: "السرية",
+                    english: "- Researcher agrees not to reveal the identity of the participants to anyone else<br>- Taking steps to ensure breach of confidentiality does not occur",
+                    arabic: "- يوافق الباحث على عدم الكشف عن هوية المشاركين لأي شخص آخر<br>- اتخاذ خطوات لضمان عدم حدوث خرق للسرية"
+                }
+            },
+            {
+                front: "Debriefings",
+                back: {
+                    term: "Debriefings",
+                    translation: "التفريغ",
+                    english: "- Sessions following data collection where participants can ask questions or share concerns<br>- Researchers may need to assist participants by making referrals",
+                    arabic: "- جلسات بعد جمع البيانات حيث يمكن للمشاركين طرح الأسئلة أو مشاركة المخاوف<br>- قد يحتاج الباحثون إلى مساعدة المشاركين من خلال الإحالات"
+                }
+            },
+            {
+                front: "Vulnerable Subjects",
+                back: {
+                    term: "Vulnerable Subjects",
+                    translation: "المشاركون الضعفاء",
+                    english: "- Study participants who require special protections<br>- May be incapable of giving fully informed consent or at high risk for side effects",
+                    arabic: "- مشاركون في الدراسة يحتاجون إلى حماية خاصة<br>- قد يكونون غير قادرين على إعطاء موافقة مستنيرة بالكامل أو معرضين لخطر عالٍ للآثار الجانبية"
+                }
+            },
+            {
+                front: "Research Integrity",
+                back: {
+                    term: "Research Integrity",
+                    translation: "نزاهة البحث",
+                    english: "- Adherence to moral code or ethical principles, academic standards and honesty<br>- Strictly no falsification of data or results, plagiarism, and bias results",
+                    arabic: "- الالتزام بالمدونة الأخلاقية أو المبادئ الأخلاقية والمعايير الأكاديمية والأمانة<br>- بشكل صارم لا تزوير للبيانات أو النتائج، أو الانتحال، أو النتائج المتحيزة"
+                }
+            },
+            {
+                front: "Informed Consent",
+                back: {
+                    term: "Informed Consent",
+                    translation: "الموافقة المستنيرة",
+                    english: "- Participants have adequate information about the research<br>- Participants can comprehend that information<br>- Participants have free choice in deciding whether to participate",
+                    arabic: "- المشاركون لديهم معلومات كافية عن البحث<br>- يمكن للمشاركين فهم تلك المعلومات<br>- المشاركون لديهم خيار حر في تحديد المشاركة"
+                }
+            },
+            {
+                front: "Implied Consent",
+                back: {
+                    term: "Implied Consent",
+                    translation: "الموافقة الضمنية",
+                    english: "- Consent that is not explicitly given but inferred from actions<br>- Example: self-administered questionnaires",
+                    arabic: "- موافقة لا ت given بشكل صريح ولكن تستنتج من الأفعال<br>- مثال: الاستبيانات التي يديرها المشارك بنفسه"
+                }
+            },
+            {
+                front: "Process Consent",
+                back: {
+                    term: "Process Consent",
+                    translation: "الموافقة العملية",
+                    english: "- Consent that is renegotiated over time<br>- Often used in qualitative studies",
+                    arabic: "- موافقة يتم إعادة التفاوض عليها بمرور الوقت<br>- غالبًا ما تستخدم في الدراسات النوعية"
+                }
+            },
+            {
+                front: "Oral Assent",
+                back: {
+                    term: "Oral Assent",
+                    translation: "الموافقة الشفهية",
+                    english: "- Appropriate for children ages 7-11 years old<br>- Parental Permission is still required",
+                    arabic: "- مناسبة للأطفال الذين تتراوح أعمارهم بين 7-11 عامًا<br>- لا يزال يتطلب إذنًا من الوالدين"
+                }
+            },
+            {
+                front: "Written Assent",
+                back: {
+                    term: "Written Assent",
+                    translation: "الموافقة الكتابية",
+                    english: "- Required for children ages 12-15<br>- Must be written in language appropriate for children<br>- Parental Permission is still required",
+                    arabic: "- مطلوبة للأطفال الذين تتراوح أعمارهم بين 12-15 عامًا<br>- يجب أن تكون مكتوبة بلغة مناسبة للأطفال<br>- لا يزال يتطلب إذنًا من الوالدين"
+                }
+            },
+            {
+                front: "Special Consent",
+                back: {
+                    term: "Special Consent",
+                    translation: "الموافقة الخاصة",
+                    english: "- Form designed for children ages 16 and 17<br>- Designed for both the child and parent",
+                    arabic: "- نموذج مصمم للأطفال الذين تتراوح أعمارهم بين 16 و 17 عامًا<br>- مصمم لكل من الطفل والوالد"
+                }
+            },
+            {
+                front: "Falsification",
+                back: {
+                    term: "Falsification",
+                    translation: "التزوير",
+                    english: "- Manipulating research data, equipment, or processes<br>- Changing or omitting data or results",
+                    arabic: "- التلاعب ببيانات البحث أو المعدات أو العمليات<br>- تغيير أو حذف البيانات أو النتائج"
+                }
+            },
+            {
+                front: "Plagiarism",
+                back: {
+                    term: "Plagiarism",
+                    translation: "الانتحال",
+                    english: "- Using someone else's work, ideas, or words without giving proper credit<br>- A violation of research integrity",
+                    arabic: "- استخدام عمل شخص آخر أو أفكاره أو كلماته دون إعطاء الائتمان المناسب<br>- انتهاك لنزاهة البحث"
+                }
+            },
+            {
+                front: "Risk-Benefit Assessment",
+                back: {
+                    term: "Risk-Benefit Assessment",
+                    translation: "تقييم المخاطر والفوائد",
+                    english: "- Procedure for protecting study participants<br>- Weighing potential risks against potential benefits",
+                    arabic: "- إجراء لحماية المشاركين في الدراسة<br>- وزن المخاطر المحتملة مقابل الفوائد المحتملة"
+                }
+            },
+            {
+                front: "Self-Determination",
+                back: {
+                    term: "Self-Determination",
+                    translation: "تقرير المصير",
+                    english: "- The right of individuals to make their own decisions<br>- Part of Respect for Human Dignity principle",
+                    arabic: "- حق الأفراد في اتخاذ قراراتهم الخاصة<br>- جزء من مبدأ احترام كرامة الإنسان"
+                }
+            },
+            {
+                front: "Full Disclosure",
+                back: {
+                    term: "Full Disclosure",
+                    translation: "الإفصاح الكامل",
+                    english: "- Providing complete information about a study to participants<br>- Absence of deception or concealment",
+                    arabic: "- توفير معلومات كاملة عن دراسة للمشاركين<br>- غياب الخداع أو الإخفاء"
+                }
+            },
+            {
+                front: "Fair Treatment",
+                back: {
+                    term: "Fair Treatment",
+                    translation: "المعاملة العادلة",
+                    english: "- Part of the Justice principle<br>- Equitable distribution of benefits and burdens of research",
+                    arabic: "- جزء من مبدأ العدالة<br>- التوزيع العادل لفوائد وأعباء البحث"
+                }
+            },
+            {
+                front: "Right to Privacy",
+                back: {
+                    term: "Right to Privacy",
+                    translation: "الحق في الخصوصية",
+                    english: "- Part of the Justice principle<br>- Includes confidentiality and anonymity",
+                    arabic: "- جزء من مبدأ العدالة<br>- يشمل السرية والمجهولية"
+                }
+            },
+            {
+                front: "Exploitation",
+                back: {
+                    term: "Exploitation",
+                    translation: "الاستغلال",
+                    english: "- Taking unfair advantage of someone<br>- Participants should be protected from exploitation",
+                    arabic: "- الاستفادة غير العادلة من شخص ما<br>- يجب حماية المشاركين من الاستغلال"
+                }
+            },
+            {
+                front: "Coercion",
+                back: {
+                    term: "Coercion",
+                    translation: "الإكراه",
+                    english: "- Forcing someone to do something against their will<br>- Absence of coercion is part of self-determination",
+                    arabic: "- إجبار شخص على فعل شيء ضد إرادته<br>- غياب الإكراه جزء من تقرير المصير"
+                }
+            },
+            {
+                front: "Deception",
+                back: {
+                    term: "Deception",
+                    translation: "الخداع",
+                    english: "- Misleading someone intentionally<br>- Absence of deception is part of full disclosure",
+                    arabic: "- تضليل شخص ما عن قصد<br>- غياب الخداع جزء من الإفصاح الكامل"
+                }
+            },
+            {
+                front: "Institutional Review Board",
+                back: {
+                    term: "Institutional Review Board",
+                    translation: "لجنة المراجعة المؤسسية",
+                    english: "- Committee that reviews research to protect human subjects<br>- Part of external review procedures",
+                    arabic: "- لجنة تراجع البحث لحماية البشر<br>- جزء من إجراءات المراجعة الخارجية"
+                }
+            },
+            {
+                front: "Children as Vulnerable Subjects",
+                back: {
+                    term: "Children as Vulnerable Subjects",
+                    translation: "الأطفال كمشاركين ضعفاء",
+                    english: "- Children require special protections in research<br>- Cannot give full informed consent, need assent plus parental permission",
+                    arabic: "- الأطفال يحتاجون إلى حماية خاصة في البحث<br>- لا يمكنهم إعطاء موافقة مستنيرة كاملة، يحتاجون إلى موافقة بالإضافة إلى إذن الوالدين"
+                }
+            },
+            {
+                front: "Pregnant Women as Vulnerable Subjects",
+                back: {
+                    term: "Pregnant Women as Vulnerable Subjects",
+                    translation: "النساء الحوامل كمشاركات ضعيفات",
+                    english: "- Pregnant women require special protections in research<br>- At high risk for unintended side effects",
+                    arabic: "- النساء الحوامل يحتجن إلى حماية خاصة في البحث<br>- معرضات لخطر عالٍ للآثار الجانبية غير المقصودة"
+                }
+            },
+            {
+                front: "Terminally Ill as Vulnerable Subjects",
+                back: {
+                    term: "Terminally Ill as Vulnerable Subjects",
+                    translation: "المرضى في المرحلة النهائية كمشاركين ضعفاء",
+                    english: "- Terminally ill people require special protections in research<br>- May be vulnerable to coercion",
+                    arabic: "- الأشخاص في المرحلة النهائية من المرض يحتاجون إلى حماية خاصة في البحث<br>- قد يكونون ضعفاء للإكراه"
+                }
+            },
+            {
+                front: "Institutionalized People as Vulnerable Subjects",
+                back: {
+                    term: "Institutionalized People as Vulnerable Subjects",
+                    translation: "الأشخاص المؤسسون كمشاركين ضعفاء",
+                    english: "- Institutionalized people require special protections in research<br>- May feel obligated to participate",
+                    arabic: "- الأشخاص المؤسسون يحتاجون إلى حماية خاصة في البحث<br>- قد يشعرون بالالتزام بالمشاركة"
+                }
+            }
+        ];
+
+        let currentCardIndex = 0;
+
+        // Welcome Screen
+        setTimeout(() => {
+            const w = document.getElementById('welcome-screen');
+            w.style.opacity = '0';
+            setTimeout(() => w.style.display = 'none', 500);
+        }, 4000);
+
+        // Navigation
+        function navigateToPage(id, link) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(id).classList.add('active-page');
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Smart Header
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            let scroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            if (scroll > lastScroll && scroll > 100) {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+            lastScroll = scroll;
+        });
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('dark', isDark);
+            document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Flashcards
+        function updateFlashcard() {
+            const card = flashcardsData[currentCardIndex];
+            document.getElementById('card-front-text').textContent = card.front;
+            document.getElementById('current-card').textContent = currentCardIndex + 1;
+            document.getElementById('total-cards').textContent = flashcardsData.length;
+            
+            const backDiv = document.querySelector('.flashcard-back');
+            backDiv.innerHTML = `
+                <h2>${card.back.term}</h2>
+                <h3>(${card.back.translation})</h3>
+                <div class="dual-text-row">
+                    <div class="english-side">${card.back.english}</div>
+                    <div class="arabic-side">${card.back.arabic}</div>
+                </div>
+            `;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcardsData.length - 1) {
+                currentCardIndex++;
+                document.getElementById('flashcard').classList.remove('flipped');
+                updateFlashcard();
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                document.getElementById('flashcard').classList.remove('flipped');
+                updateFlashcard();
+            }
+        }
+
+        function speakFlashcard() {
+            const card = flashcardsData[currentCardIndex];
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(card.back.term);
+                u.lang = 'en-US';
+                u.rate = 0.75;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                u.rate = 0.85;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        // Question Bank
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.querySelectorAll('.option');
+            const explanation = element.parentElement.nextElementSibling;
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                options.forEach(opt => {
+                    if (opt !== element && !opt.classList.contains('wrong')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            explanation.style.display = 'block';
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('dark') === 'true') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            }
+            updateFlashcard();
+        });
+    </script>
+</body>
+</html>
